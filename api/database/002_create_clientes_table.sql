@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS clientes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre VARCHAR(150) NOT NULL,
+  rfc VARCHAR(13) NULL,
+  telefono VARCHAR(20) NULL,
+  created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (id),
+  INDEX idx_clientes_nombre (nombre),
+  INDEX idx_clientes_rfc (rfc),
+  INDEX idx_clientes_active (active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE tickets
+  ADD CONSTRAINT fk_tickets_clientes
+  FOREIGN KEY (id_cliente) REFERENCES clientes(id)
+  ON UPDATE CASCADE
+  ON DELETE SET NULL;

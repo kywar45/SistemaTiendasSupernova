@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS folios (
+  id INT NOT NULL AUTO_INCREMENT,
+  folio INT UNSIGNED NOT NULL,
+  id_ticket INT UNSIGNED NULL,
+  nombre_ticket VARCHAR(150) NULL,
+  fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  monto_nota DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  modificada TINYINT(1) NOT NULL DEFAULT 0,
+  eliminada TINYINT(1) NOT NULL DEFAULT 0,
+  created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_folios_folio (folio),
+  KEY idx_folios_ticket (id_ticket),
+  KEY idx_folios_fecha (fecha),
+  KEY idx_folios_eliminada (eliminada)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

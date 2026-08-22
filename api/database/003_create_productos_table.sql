@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS productos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  codigo VARCHAR(50) NOT NULL,
+  des_tiendas VARCHAR(250) NOT NULL,
+  preciou DECIMAL(12, 2) NOT NULL DEFAULT 0,
+  preciom DECIMAL(12, 2) NOT NULL DEFAULT 0,
+  precioc DECIMAL(12, 2) NOT NULL DEFAULT 0,
+  topem INT UNSIGNED NOT NULL DEFAULT 0,
+  topec INT UNSIGNED NOT NULL DEFAULT 0,
+  precio_costo DECIMAL(12, 2) NOT NULL DEFAULT 0,
+  descuento_general DECIMAL(12, 2) NOT NULL DEFAULT 0,
+  descuento_especial DECIMAL(12, 2) NOT NULL DEFAULT 0,
+  descuento ENUM('si', 'no') NOT NULL DEFAULT 'no',
+  variantes INT UNSIGNED NOT NULL DEFAULT 1,
+  synced_at DATETIME NULL,
+  created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_productos_codigo (codigo),
+  KEY idx_productos_des_tiendas (des_tiendas),
+  KEY idx_productos_active (active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
